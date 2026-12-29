@@ -27,4 +27,17 @@ CREATE TABLE user_roles (
     assigned_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
     PRIMARY KEY (user_id, role_id)
+); 
+
+CREATE TABLE merchants (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    business_name VARCHAR(150) NOT NULL,
+    legal_name VARCHAR(200),
+    registration_number VARCHAR(100) UNIQUE,
+    contact_email VARCHAR(255) NOT NULL,
+    contact_phone VARCHAR(20),
+    address TEXT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 ); */
