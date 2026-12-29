@@ -40,4 +40,14 @@ CREATE TABLE merchants (
     status VARCHAR(20) NOT NULL DEFAULT 'pending',
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+); 
+
+CREATE TABLE merchant_members (
+    user_id UUID NOT NULL REFERENCES users(id),
+    merchant_id UUID NOT NULL REFERENCES merchants(id),
+    role VARCHAR(30) NOT NULL DEFAULT 'owner',
+    joined_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    PRIMARY KEY (user_id, merchant_id),
+    UNIQUE (merchant_id)
 ); */
