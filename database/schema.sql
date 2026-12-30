@@ -82,4 +82,28 @@ CREATE TABLE inventory (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
     CHECK (quantity_available >= 0)
+); 
+
+CREATE TABLE orders (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    customer_id UUID NOT NULL REFERENCES users(id),
+    total_amount NUMERIC(12, 2) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CHECK (total_amount >= 0)
+);
+
+CREATE TABLE suborders (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    order_id UUID NOT NULL REFERENCES orders(id),
+    merchant_id UUID NOT NULL REFERENCES merchants(id),
+    subtotal NUMERIC(12, 2) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    UNIQUE (order_id, merchant_id),
+    CHECK (subtotal >= 0)
 ); */
