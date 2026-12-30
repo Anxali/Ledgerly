@@ -107,3 +107,31 @@ CREATE TABLE suborders (
     UNIQUE (order_id, merchant_id),
     CHECK (subtotal >= 0)
 ); */
+
+CREATE TABLE order_items (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    suborder_id UUID NOT NULL REFERENCES suborders(id),
+    listing_id UUID NOT NULL REFERENCES merchant_listings(id),
+    product_name VARCHAR(200) NOT NULL,
+    unit_price NUMERIC(12, 2) NOT NULL,
+    quantity INTEGER NOT NULL,
+    subtotal NUMERIC(12, 2) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CHECK (unit_price >= 0),
+    CHECK (quantity > 0),
+    CHECK (subtotal >= 0)
+);
+
+CREATE TABLE payments (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    order_id UUID NOT NULL REFERENCES orders(id),
+    amount NUMERIC(12, 2) NOT NULL,
+    payment_method VARCHAR(30) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'pending',
+    transaction_reference VARCHAR(255),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CHECK (amount >= 0)
+);
