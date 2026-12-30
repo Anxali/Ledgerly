@@ -106,7 +106,7 @@ CREATE TABLE suborders (
 
     UNIQUE (order_id, merchant_id),
     CHECK (subtotal >= 0)
-); */
+); 
 
 CREATE TABLE order_items (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -135,3 +135,9 @@ CREATE TABLE payments (
 
     CHECK (amount >= 0)
 );
+
+ALTER TABLE orders
+ADD COLUMN platform_fee NUMERIC(12, 2) NOT NULL DEFAULT 0;
+
+ALTER TABLE suborders
+ADD COLUMN delivery_charge NUMERIC(12, 2) NOT NULL DEFAULT 0; */
