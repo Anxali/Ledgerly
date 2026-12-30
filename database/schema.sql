@@ -51,3 +51,13 @@ CREATE TABLE merchant_members (
     PRIMARY KEY (user_id, merchant_id),
     UNIQUE (merchant_id)
 ); */
+
+CREATE TABLE products (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(200) NOT NULL,
+    brand VARCHAR(100),
+    description TEXT,
+    category VARCHAR(100),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
