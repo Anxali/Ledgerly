@@ -8,4 +8,10 @@ const pool = new Pool({
     password: process.env.DB_PASSWORD
 });
 
+/*pool.query('SELECT NOW()').then((result)=> {
+    console.log('Database Connected:', result.rows[0]);
+}).catch((error)=> {
+    console.error('Database connection failed:', error);
+});*/
+
 export default pool;
