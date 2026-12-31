@@ -141,3 +141,4 @@ ADD COLUMN platform_fee NUMERIC(12, 2) NOT NULL DEFAULT 0;
 
 ALTER TABLE suborders
 ADD COLUMN delivery_charge NUMERIC(12, 2) NOT NULL DEFAULT 0; */
+
