@@ -1,8 +1,10 @@
 import type { constants } from 'buffer';
 import type { RequestHandler } from 'express';
 import { registerUserService } from '../auth/auth.services.js';
+import { AppError } from '../../errors/app-error.js';
 
 export const registerUser: RequestHandler = async (req, res) => {
+   
     const { firstName, lastName, email, password } = req.body;
     const user = await registerUserService({
         firstName,
@@ -15,4 +17,5 @@ export const registerUser: RequestHandler = async (req, res) => {
         message: 'User registered successfully',
         user
     });
+    
 }
