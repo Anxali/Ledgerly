@@ -21,3 +21,22 @@ export const validateRegister: RequestHandler = (req, res, next) => {
     req.body = result.data;
     next();
 }
+
+export const loginSchema = z.object({
+    email: z.email(),
+    password: z.string().min(1, 'Password is required')
+})
+
+export const validateLogin: RequestHandler = (req, res, next) => {
+    const result = loginSchema.safeParse(req.body);
+
+    if(!result.success){
+        return res.status(400).json({
+            message: 'Validation failed',
+            errors: result.error.issues
+        });
+    }
+
+    req.body = result.data;
+    next();
+}
