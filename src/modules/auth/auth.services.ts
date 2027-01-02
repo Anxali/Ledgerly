@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import pool from '../../config/database.js';
 import { AppError } from '../../errors/app-error.js';
+import { generateToken } from './jwt.js';
 
 interface RegisterUserData {
     firstName: string;
@@ -27,4 +28,40 @@ export const registerUserService = async (data: RegisterUserData) => {
     );
 
     return result.rows[0];
+}
+
+interface LoginUserData {
+    email: string;
+    password: string;
+}
+
+export const loginUserService = async (data: LoginUserData) => {
+    const result = await pool.query(
+        'Select id, email, password_hash, first_name, last_name from users where email = $1',
+        [data.email]
+    )
+
+    if(result.rowCount === 0){
+        throw new AppError('Invalid email or password', 401);
+    }
+
+    const user = result.rows[0];
+
+    const isPasswordValid = await bcrypt.compare(data.password, user.password_hash);
+
+    if(!isPasswordValid){
+        throw new AppError('Invalid email or password', 401);
+    }
+
+    const token = await generateToken(user.id);
+
+    return {
+        user: {
+            id: user.id,
+            email: user.email,
+            firstName: user.first_name,
+            lastName: user.last_name
+        },
+        token
+    }
 }
